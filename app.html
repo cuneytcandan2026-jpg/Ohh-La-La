@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <script>window.__ollHalloweenHero = (function () { var now = Date.now(); return location.pathname === '/' && now >= 1792972800000 && now < 1793577600000 ? {"wideMedia":"(min-aspect-ratio: 1/1)","wide":"/seasonal/halloween/hero-wide-1280.webp 1280w, /seasonal/halloween/hero-wide-1920.webp 1920w, /seasonal/halloween/hero-wide-2560.webp 2560w","tall":"/seasonal/halloween/hero-tall-640.webp 640w, /seasonal/halloween/hero-tall-960.webp 960w, /seasonal/halloween/hero-tall-1280.webp 1280w, /seasonal/halloween/hero-tall-1440.webp 1440w","sources":"<source media=\"(min-aspect-ratio: 1/1)\" type=\"image/webp\" srcset=\"/seasonal/halloween/hero-wide-1280.webp 1280w, /seasonal/halloween/hero-wide-1920.webp 1920w, /seasonal/halloween/hero-wide-2560.webp 2560w\" sizes=\"100vw\"><source type=\"image/webp\" srcset=\"/seasonal/halloween/hero-tall-640.webp 640w, /seasonal/halloween/hero-tall-960.webp 960w, /seasonal/halloween/hero-tall-1280.webp 1280w, /seasonal/halloween/hero-tall-1440.webp 1440w\" sizes=\"100vw\">"} : null; })();</script>
+    <script>window.__ollFestiveHero = (function () { if (window.__ollFestiveOff) return null; var now = Date.now(); if (now < 1795824000000 || now >= 1798812000000) return null; document.documentElement.classList.add('oll-festive-hero'); var hero = {"bandMedia":"(max-width: 1023px)","preloadType":"image/avif","bandSrcset":"/seasonal/festive/hero-band-640.avif 640w, /seasonal/festive/hero-band-960.avif 960w, /seasonal/festive/hero-band-1200.avif 1200w","fullSrcset":"/seasonal/festive/hero-640.avif 640w, /seasonal/festive/hero-960.avif 960w, /seasonal/festive/hero-1200.avif 1200w","sizes":"(min-width: 1024px) 56vw, 100vw","sources":"<source media=\"(max-width: 1023px)\" type=\"image/avif\" srcset=\"/seasonal/festive/hero-band-640.avif 640w, /seasonal/festive/hero-band-960.avif 960w, /seasonal/festive/hero-band-1200.avif 1200w\" sizes=\"(min-width: 1024px) 56vw, 100vw\"><source media=\"(max-width: 1023px)\" type=\"image/webp\" srcset=\"/seasonal/festive/hero-band-640.webp 640w, /seasonal/festive/hero-band-960.webp 960w, /seasonal/festive/hero-band-1200.webp 1200w\" sizes=\"(min-width: 1024px) 56vw, 100vw\"><source type=\"image/avif\" srcset=\"/seasonal/festive/hero-640.avif 640w, /seasonal/festive/hero-960.avif 960w, /seasonal/festive/hero-1200.avif 1200w\" sizes=\"(min-width: 1024px) 56vw, 100vw\"><source type=\"image/webp\" srcset=\"/seasonal/festive/hero-640.webp 640w, /seasonal/festive/hero-960.webp 960w, /seasonal/festive/hero-1200.webp 1200w\" sizes=\"(min-width: 1024px) 56vw, 100vw\">","alt":"The café decorated for the festive season: our tree with a red velvet bow, three gold light-up reindeer with red bows, and the pink neon Ooh La La sign"}; hero.caption = now < 1798329600000 ? "Christmas at Ooh La La" : "New Year at Ooh La La"; return hero; })();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Preload the home hero image so it downloads in parallel with the JS bundle (it is the LCP element) -->
     <script>
@@ -15,14 +15,15 @@
         hp.setAttribute('imagesrcset', '/brand-assets/hero-640.webp 640w, /brand-assets/hero-960.webp 960w, /brand-assets/hero-1280.webp 1280w, /brand-assets/hero-1920.webp 1920w');
         hp.setAttribute('imagesizes', '(min-width: 1024px) 56vw, 100vw');
         hp.setAttribute('fetchpriority', 'high');
-        /* HALLOWEEN 2026 — START (remove after 1 Nov) */
-        var hw = window.__ollHalloweenHero;
-        if (hw) {
-          var hwSet = matchMedia(hw.wideMedia).matches ? hw.wide : hw.tall;
-          hp.href = hwSet.split(' ')[0];
-          hp.setAttribute('imagesrcset', hwSet);
+        /* FESTIVE 2026 — START (see FESTIVE-REVERT.md) */
+        var fh = window.__ollFestiveHero;
+        if (fh) {
+          var fhSet = matchMedia(fh.bandMedia).matches ? fh.bandSrcset : fh.fullSrcset;
+          hp.type = fh.preloadType;
+          hp.href = fhSet.split(' ')[0];
+          hp.setAttribute('imagesrcset', fhSet);
         }
-        /* HALLOWEEN 2026 — END */
+        /* FESTIVE 2026 — END */
         document.head.appendChild(hp);
       }
     </script>
@@ -229,12 +230,12 @@
       ]
     }
     </script>
-    <script type="module" crossorigin src="/assets/main-Bb_IEpoI.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/config-BLoPsHk7.js">
-    <link rel="modulepreload" crossorigin href="/assets/react-CKyEQQb-.js">
-    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-BVyzk4zB.js">
-    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-BeZVMKfv.js">
-    <link rel="stylesheet" crossorigin href="/assets/main-Dive3wAJ.css">
+    <script type="module" crossorigin src="/assets/main-CR3DZvQZ.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/config-CMTe1pWH.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-Od1RWwAl.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-DrIin1zk.js">
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-BDN49YRa.js">
+    <link rel="stylesheet" crossorigin href="/assets/main-48BV-6PJ.css">
   </head>
   <body>
     <!-- Cookie banner first in the DOM so keyboard users reach Reject/Accept before the page
@@ -276,14 +277,14 @@
         document.currentScript.insertAdjacentHTML('afterend',
           '<section class="relative bg-espresso pt-16 md:pt-[4.75rem] overflow-hidden" aria-hidden="true">' +
             '<div class="relative mx-auto grid max-w-[90rem] lg:grid-cols-12 lg:min-h-[min(46rem,calc(100svh-4.75rem))]">' +
-              '<div class="relative lg:order-2 lg:col-span-7 h-[min(62vw,24rem)] sm:h-[26rem] lg:h-auto"><picture>' +
-                /* HALLOWEEN 2026 — START (remove after 1 Nov) */
-                (window.__ollHalloweenHero ? window.__ollHalloweenHero.sources : '') +
-                /* HALLOWEEN 2026 — END */
+              '<div data-hero-figure class="relative lg:order-2 lg:col-span-7 h-[min(62vw,24rem)] sm:h-[26rem] lg:h-auto"><picture>' +
+                /* FESTIVE 2026 — START (see FESTIVE-REVERT.md) */
+                (window.__ollFestiveHero ? window.__ollFestiveHero.sources : '') +
+                /* FESTIVE 2026 — END */
                 '<source type="image/webp" srcset="/brand-assets/hero-640.webp 640w, /brand-assets/hero-960.webp 960w, /brand-assets/hero-1280.webp 1280w, /brand-assets/hero-1920.webp 1920w" sizes="(min-width: 1024px) 56vw, 100vw">' +
-                '<img src="/brand-assets/hero.jpg" alt="" fetchpriority="high" width="2000" height="2000" class="absolute inset-0 h-full w-full object-cover object-[50%_22%] lg:object-[50%_30%]">' +
+                '<img src="/brand-assets/hero.jpg" alt="" fetchpriority="high" width="2000" height="2000" data-hero-photo class="absolute inset-0 h-full w-full object-cover object-[50%_22%] lg:object-[50%_30%]">' +
               '</picture>' +
-              '<div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/10 to-transparent lg:bg-gradient-to-r lg:from-espresso lg:via-espresso/5 lg:to-transparent"></div>' +
+              '<div data-hero-fade class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/10 to-transparent lg:bg-gradient-to-r lg:from-espresso lg:via-espresso/5 lg:to-transparent"></div>' +
               '<div class="absolute inset-0 bg-rose/10 mix-blend-multiply"></div></div>' +
               '<div class="lg:order-1 lg:col-span-5 min-h-[22rem]"></div>' +
             '</div>' +

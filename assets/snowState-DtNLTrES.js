@@ -1,0 +1,1 @@
+import{f as e}from"./config-CMTe1pWH.js";import{t}from"./react-Od1RWwAl.js";var n=e(t(),1),r=`none`,i=new Set,a=()=>r;function o(e){e!==r&&(r=e,i.forEach(e=>e()))}function s(e){return i.add(e),()=>{i.delete(e)}}var c=()=>(0,n.useSyncExternalStore)(s,a,()=>`none`);export{c as n,o as t};
