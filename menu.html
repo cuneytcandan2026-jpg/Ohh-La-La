@@ -27,6 +27,42 @@
         document.head.appendChild(hp);
       }
     </script>
+    <script>
+      // Coffee card tap: send the tap the moment /loyalty/tap opens, not after
+      // the app's JavaScript has downloaded (1–3 s on a phone). tapLoyalty() in
+      // src/features/loyalty/api.ts takes this answer instead of sending its own.
+      // Mirrors features/loyalty/storage.ts (keys, tap parsing) and post() in
+      // features/booking/api.ts: keep them in step. Only for a phone that already
+      // has a card; a new customer joins first, as before.
+      if (location.pathname === '/loyalty/tap') (function () {
+        try {
+          var q = new URLSearchParams(location.search);
+          var pick = function (keys) {
+            var o = {};
+            for (var i = 0; i < keys.length; i++) { var v = q.get(keys[i]); if (!v) return null; o[keys[i]] = v; }
+            return o;
+          };
+          var tap = pick(['c', 'k']) || pick(['picc', 'cmac']);
+          if (tap) sessionStorage.setItem('oll-loyalty-tap', JSON.stringify(tap));
+          else tap = JSON.parse(sessionStorage.getItem('oll-loyalty-tap') || 'null');
+          var card = JSON.parse(localStorage.getItem('oll-loyalty') || 'null');
+          var url = 'https://script.google.com/macros/s/AKfycbzw-aCV8wHqtOk_vlvpm1Vn7TkIGovBhfFX2e_exUZer2XYl9DCH8j2uFTT7sCCtPUipQ/exec'.trim();
+          if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && q.get('api')) url = q.get('api');
+          if (!tap || typeof tap !== 'object' || !card || typeof card.id !== 'string' || typeof card.t !== 'string' || !/^https?:\/\//.test(url)) return;
+          var body = JSON.stringify({ action: 'loyaltyTap', id: card.id, t: card.t, tap: tap });
+          var ctrl = new AbortController();
+          var timer = setTimeout(function () { ctrl.abort(); }, 25000);
+          var done = function (res) { clearTimeout(timer); return res; };
+          window.__ollEarlyTap = {
+            body: body,
+            res: fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body, signal: ctrl.signal })
+              .then(function (r) { return r.text(); })
+              .then(function (text) { try { return done(JSON.parse(text)); } catch (e) { return done({ ok: false, error: 'unavailable' }); } },
+                    function () { return done({ ok: false, error: ctrl.signal.aborted ? 'timeout' : 'unavailable' }); })
+          };
+        } catch (e) { /* storage blocked: the page sends the tap itself */ }
+      })();
+    </script>
     <!-- Google tag (gtag.js) and Google Tag Manager: both load only after cookie consent is granted (banner script below) -->
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -230,7 +266,7 @@
       ]
     }
     </script>
-    <script type="module" crossorigin src="/assets/main-DbX3jp3m.js"></script>
+    <script type="module" crossorigin src="/assets/main-BBNYKSY7.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/config-BLoPsHk7.js">
     <link rel="modulepreload" crossorigin href="/assets/react-CKyEQQb-.js">
     <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-BVyzk4zB.js">
