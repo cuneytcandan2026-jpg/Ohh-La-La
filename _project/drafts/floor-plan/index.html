@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ooh La La floor plan</title>
+<meta name="claude:search" content="A top-down floor plan of a long brasserie, from the street door to the back wall, with every table numbered and its seats listed. Tap a table or a zone to see its details, or turn the plan upright. Works like a venue seating chart or table map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm, exact venue sheet the owner and staff can point at.
+   IDEA: the architect's plan pinned behind the counter, in the brasserie's own colours.
+   PICTURE: one large top-down plan of the long shop, street to back wall, every table numbered.
+   COLOUR and TYPE: cream ground, charcoal ink, rose for tables, the counter's teal, planter sage; Cormorant Garamond + DM Sans.
+   LAYOUT: plan full width first; zone key and the "what is certain" notes underneath. */
+:root{color-scheme:light dark;
+--bg:light-dark(#FAF6F1,#1C1B19);--ink:light-dark(#1C1B19,#F3EEE7);--mute:light-dark(#5E5850,#B9B1A6);
+--floor:light-dark(#FFFFFF,#262421);--wall:light-dark(#1C1B19,#E9E2D8);--line:light-dark(#D9D0C4,#45403A);
+--rose:#C8476A;--roseSoft:light-dark(#F6DDE4,#5A2A38);--teal:light-dark(#1F4B4A,#2E6B69);--tealLite:light-dark(#DCE9E7,#244140);
+--sage:light-dark(#9DB59A,#4E6A4C);--sofa:light-dark(#7E7A75,#5A5652);--sofaLite:light-dark(#B3AEA8,#7C7771);--beige:light-dark(#E4CFAE,#7A6648);--gold:#C9A96E;--glass:light-dark(#BFDCE8,#3F6575);--chair:light-dark(#6F8F6B,#86A882)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(32px,4.4vw,50px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 8px;text-wrap:balance}
+h2{font:700 28px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 12px}
+.lede{color:var(--mute);max-width:68ch;margin:0}
+.plan{margin:22px 0 0;background:var(--floor);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 1px 2px rgb(28 27 25/.06),0 10px 30px -12px rgb(200 71 106/.18)}
+.plan svg{display:block;width:100%;height:auto}
+figcaption{color:var(--mute);font-size:14px;margin-top:10px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.bar button{font:500 15px "DM Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--floor);color:var(--ink);cursor:pointer;transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
+.bar button:hover{transform:translateY(-1px)}.bar button:active{transform:translateY(1px)}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,.zone:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+#info{min-height:44px;display:flex;align-items:center;padding:8px 14px;border-radius:10px;background:var(--roseSoft);font-size:15px;flex:1 1 280px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.zone{all:unset;display:block;cursor:pointer;background:var(--floor);border:1px solid var(--line);border-radius:12px;padding:16px;transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
+.zone:hover{transform:translateY(-2px)}.zone:active{transform:translateY(0)}
+.zone[aria-pressed=true]{border-color:var(--rose);box-shadow:0 0 0 2px var(--rose) inset}
+.zone b{display:flex;gap:10px;align-items:center;font-size:17px}
+.zone .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font-size:14px}
+.zone p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.zone .seats{color:var(--ink);font-weight:700}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
+.notes ul{margin:0;padding-left:20px}.notes li{margin:4px 0}
+.small{font-size:14px;color:var(--mute)}
+.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px}
+.tlist div{display:flex;gap:10px;align-items:center;background:var(--floor);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px}
+.tlist .n{flex:none;min-width:30px;height:30px;padding:0 6px;border-radius:15px;background:var(--rose);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.tlist small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
+svg text{font-family:"DM Sans",sans-serif;fill:var(--ink)}
+.t-lbl{font-size:13px;font-weight:700}.t-sm{font-size:12px}.t-num{font-size:12px;font-weight:700;fill:#fff}svg text.t-on{fill:#F3EEE7}
+.dim{transition:opacity .25s}.faded .dim:not(.on){opacity:.18}
+.tbl{cursor:pointer}.tbl:hover rect,.tbl:hover circle{filter:brightness(1.12)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="band"><div class="wrap">
+  <h1>Ooh La La Brasserie, floor plan</h1>
+  <p class="lede">238 Hertford Road, Enfield. Numbered the way the owner numbers them: 1–6 in the front room, 7–18 along the banquette, 20–22 in front of the lit pictures on the back wall, and 23–27 down the right side from the kitchen to the toilets. 80 seats in all. The two window lounge sets (8 seats) are kept for walk-ins, so 72 seats take bookings. Tap a table or a zone for details.</p>
+  <figure class="plan" id="plan">
+    <svg id="svg" role="img" aria-label="Top-down floor plan of Ooh La La Brasserie from the street entrance to the back wall, with tables numbered 1 to 27 (no 19), the counter, the toilets and the kitchen"></svg>
+    <figcaption>Drawn from the café's own photos (Drive shoot, Dec 2026) and Google Maps photos (2024–2026), with table numbers and seats confirmed by the owner (7 Dec 2026). Tables with a dashed outline are kept for walk-ins. Proportions are estimated: about 6 m wide by 25 m deep. Your left as you walk in is the flower wall.</figcaption>
+  </figure>
+  <div class="bar">
+    <button type="button" id="rot" aria-pressed="false">Turn plan upright</button>
+    <button type="button" id="clr">Show everything</button>
+    <div id="info" aria-live="polite">Tap a table to see its seats and where it is.</div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Zones</h2>
+  <div class="grid" id="zones"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Every table</h2>
+  <div class="tlist" id="tlist"></div>
+  <p class="small">Banquette tables 7–18 are for 2 and are pushed together for groups of 4 or 6.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap notes">
+  <div>
+    <h2>Confirmed by the owner</h2>
+    <ul>
+      <li><b>1–2:</b> the two window lounge sets, 4 seats each. Kept for walk-ins, never booked.</li>
+      <li><b>3–6:</b> the round tables along the flower wall, 4 seats each.</li>
+      <li><b>7–18:</b> tables for 2 along the banquette (“koltuk”). They are pushed together to seat groups of 4 or 6.</li>
+      <li><b>20–22:</b> tables for 4 in front of the lit pictures on the back wall.</li>
+      <li><b>23–27:</b> tables for 4 on the right side of the back room. They start after the toilet entrance: 27 is nearest the toilets and 23 nearest the kitchen at the back.</li>
+      <li><b>Bookings:</b> 72 seats on tables 3–27. The website still takes at most 24 guests at a time.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Still open</h2>
+    <ul>
+      <li><b>Is there a table 19?</b> The numbers jump from 18 to 20.</li>
+      <li><b>Exact positions.</b> Where the toilet and kitchen doors are and the room sizes are estimated from photos. The numbering and seat counts are what the booking system uses.</li>
+    </ul>
+  </div>
+</div></section>
+</main>
+
+<script>
+{
+const L=25,W=6,S=40,M=40;
+let mode=matchMedia('(max-width:700px)').matches?'v':'h',focus=null;
+const svg=document.getElementById('svg'),info=document.getElementById('info'),rot=document.getElementById('rot');
+
+// zones: id, name, seats text, photos
+const Z=[
+ {id:'lounge',n:'A',name:'Window lounge, 1–2',seats:'8 seats, walk-ins only',d:'Kept for walk-ins, not for bookings. Two lounge sets for 4 left of the door, double sofas back to back. Each is a double sofa facing two single sofas across a coffee table. 1 is by the window; 2 faces into the café.',src:'DSC00076, DSC00079, DSC00082–84'},
+ {id:'planter',n:'B',name:'Flower-wall tables 3–6',seats:'16 seats',d:'Four round marble tables for 4 along the planter, with green velvet chairs.',src:'DSC00077–85; Google Maps, Jul 2025'},
+ {id:'counter',n:'C',name:'Counter & bar',seats:'Staff area',d:'Cakes and coffee machine by the door, arched back-bar shelves, till, juicer and soft-serve, drinks fridge at the end. Staff door behind the counter.',src:'DSC00076–85; Google Maps, 2024–2026'},
+ {id:'banq',n:'D',name:'Banquette tables 7–18',seats:'24 seats',d:'Twelve tables for 2 along the beige banquette, one seat on the banquette and a chair opposite. Pushed together for groups of 4 or 6.',src:'DSC00077, DSC00085; Google Maps, 2024; owner numbering'},
+ {id:'rear',n:'E',name:'Back wall tables 20–22',seats:'12 seats',d:'Three tables for 4 in front of the lit niches with the dancer statues. Rear doors to the kitchen on the right.',src:'DSC00085; owner numbering'},
+ {id:'mural',n:'F',name:'Mural-side tables 23–27',seats:'20 seats',d:'Five tables for 4 down the right wall by the painted mural, starting after the toilet entrance: 27 is nearest the toilets, 23 nearest the kitchen.',src:'DSC00077, DSC00085; owner numbering'}
+];
+
+// furniture in metres: d = distance from the street, a = across from the left (flower) wall
+const F=[];
+const box=(zone,d0,a0,d1,a1,fill,extra)=>F.push(Object.assign({k:'r',zone,d0,a0,d1,a1,fill},extra||{}));
+// entrance mat
+box('lounge',0.15,3.3,1.0,4.5,'var(--beige)',{op:.5});
+// planter wall
+box('planter',1.0,0,13.0,0.45,'var(--sage)');
+const T=[];
+// two lounge sets for 4, double sofas back to back in the middle
+T.push({no:1,zone:'lounge',shape:'s',d0:.9,a0:1.3,d1:1.35,a1:2.2,seats:4,walk:true,kind:'Lounge set for 4: a double sofa and two single sofas around a coffee table, by the window',where:'Front window lounge',
+ pieces:[{d0:.15,a0:.9,d1:.75,a1:1.68,back:'d0',n:1},{d0:.15,a0:1.82,d1:.75,a1:2.6,back:'d0',n:1},{d0:1.5,a0:.95,d1:2.15,a1:2.55,back:'d1',n:2}]});
+T.push({no:2,zone:'lounge',shape:'s',d0:2.95,a0:1.3,d1:3.4,a1:2.2,seats:4,walk:true,kind:'Lounge set for 4: a double sofa and two single sofas around a coffee table, facing into the café',where:'Front window lounge',
+ pieces:[{d0:2.15,a0:.95,d1:2.8,a1:2.55,back:'d0',n:2},{d0:3.55,a0:.9,d1:4.15,a1:1.68,back:'d1',n:1},{d0:3.55,a0:1.82,d1:4.15,a1:2.6,back:'d1',n:1}]});
+// round tables 3-6, each for 4
+[5.2,7.2,9.2,11.2].forEach((d,i)=>T.push({no:3+i,zone:'planter',shape:'o',d,a:1.45,r:.42,seats:4,chairs:[[d,0.78],[d,2.12],[d-.68,1.45],[d+.68,1.45]],kind:'Round marble table for 4',where:'Flower wall, front room'}));
+// counter
+box('counter',1.2,4.4,11.6,5.0,'var(--teal)');
+box('counter',1.2,5.55,11.6,6.0,'var(--tealLite)');
+box('counter',11.65,4.4,12.25,5.05,'var(--glass)');
+box('counter',12.4,4.9,13.0,5.7,'var(--line)');
+// divider + wall stub + mural
+box('banq',13.0,0.3,13.45,2.9,'var(--sage)');
+box('mural',13.0,4.6,13.6,6.0,'var(--wall)');
+box('mural',14.6,5.88,23.0,6.0,'var(--rose)');
+// banquette with twelve tables for 2
+box('banq',13.9,0,23.0,0.6,'var(--beige)');
+for(let i=0;i<12;i++){const d=14.28+i*.76;T.push({no:7+i,zone:'banq',shape:'s',d0:d-.3,a0:.65,d1:d+.3,a1:1.25,seats:2,chairs:[[d,1.53]],kind:'Table for 2 (one seat on the banquette, a chair opposite)',where:'Back room, banquette'})}
+// back wall: three tables for 4 in front of the lit niches, two chairs each side
+[0.75,1.85,2.95].forEach((a,i)=>T.push({no:20+i,zone:'rear',shape:'s',d0:23.65,a0:a-.4,d1:24.35,a1:a+.4,seats:4,chairs:[[23.38,a-.2],[23.38,a+.2],[24.62,a-.2],[24.62,a+.2]],kind:'Table for 4 (two chairs each side)',where:'Back wall, in front of the lit pictures'}));
+// right side: five tables for 4, two chairs each side, 23 at the kitchen (back) end, 27 by the toilet entrance
+[22.2,20.4,18.6,16.8,15.0].forEach((d,i)=>T.push({no:23+i,zone:'mural',shape:'s',d0:d-.4,a0:4.0,d1:d+.4,a1:4.8,seats:4,chairs:[[d-.67,4.16],[d-.67,4.64],[d+.67,4.16],[d+.67,4.64]],kind:'Square marble table for 4 (two chairs each side)',where:'Back room, mural side'}));
+// rear wall niches
+box('rear',24.88,0.8,25,1.6,'var(--gold)');box('rear',24.88,1.9,25,2.7,'var(--gold)');
+
+const P=(d,a)=>mode==='h'?[M+d*S,M+a*S]:[M+a*S,M+(L-d)*S];
+const R=(d0,a0,d1,a1)=>{const [x0,y0]=P(d0,a0),[x1,y1]=P(d1,a1);return{x:Math.min(x0,x1),y:Math.min(y0,y1),w:Math.abs(x1-x0),h:Math.abs(y1-y0)}};
+const rect=(r,fill,extra='')=>`<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="3" fill="${fill}" ${extra}/>`;
+// dir 'd': text runs along the room's depth; dir 'a': across it. Each turns when the plan does.
+const txt=(d,a,s,cls,dir)=>{const [x,y]=P(d,a);const t=((mode==='v'&&dir===true)||(mode==='h'&&dir==='a'))?` transform="rotate(-90 ${x} ${y})"`:'';return `<text x="${x}" y="${y}" class="${cls}" text-anchor="middle" dominant-baseline="central"${t}>${s}</text>`};
+const nm=t=>t.pieces?`Table ${t.no} (lounge set)`:`Table ${t.no}`;
+const g=(zone,inner)=>`<g class="dim${focus===zone?' on':''}" data-zone="${zone}">${inner}</g>`;
+
+function draw(){
+ const vw=mode==='h'?L*S+2*M:W*S+2*M,vh=mode==='h'?W*S+2*M:L*S+2*M;
+ svg.setAttribute('viewBox',`0 0 ${vw} ${vh}`);
+ svg.style.maxWidth=mode==='h'?'100%':'460px';svg.style.margin='0 auto';
+ let o='';
+ // floor and walls
+ const fl=R(0,0,L,W);
+ o+=`<rect x="${fl.x}" y="${fl.y}" width="${fl.w}" height="${fl.h}" fill="var(--floor)" stroke="var(--wall)" stroke-width="5"/>`;
+ // back room floor tint
+ const br=R(13.0,0,L,W);o+=`<rect x="${br.x}" y="${br.y}" width="${br.w}" height="${br.h}" fill="var(--roseSoft)" opacity=".35"/>`;
+ // shopfront glass and door gap
+ const gl1=R(-0.06,0,0.06,3.3),gl2=R(-0.06,4.5,0.06,W),dr=R(-0.12,3.3,0.12,4.5);
+ o+=rect(gl1,'var(--glass)')+rect(gl2,'var(--glass)')+rect(dr,'var(--floor)');
+ { const [hx,hy]=P(0,3.3),[ex,ey]=P(1.2,3.3),[fx,fy]=P(0,4.5);
+   o+=`<path d="M${hx} ${hy} L${ex} ${ey} A${1.2*S} ${1.2*S} 0 0 ${mode==='h'?1:0} ${fx} ${fy}" fill="none" stroke="var(--mute)" stroke-dasharray="4 3"/>`; }
+ o+=txt(-0.55,W/2,'Hertford Road · shopfront','t-sm','a');
+ // furniture
+ const byZone={};F.forEach(f=>{(byZone[f.zone]=byZone[f.zone]||[]).push(rect(R(f.d0,f.a0,f.d1,f.a1),f.fill,f.op?`opacity="${f.op}"`:''))});
+ T.forEach(t=>{
+  let s=(t.chairs||[]).map(([d,a])=>rect(R(d-.21,a-.2,d+.21,a+.2),'var(--chair)','rx="6"')).join('');
+  // lounge sets: each sofa is a grey body with one cushion per seat on the side away from its backrest
+  (t.pieces||[]).forEach(p=>{
+   s+=rect(R(p.d0,p.a0,p.d1,p.a1),'var(--sofa)','rx="7"');
+   const [c0,c1]=p.back==='d0'?[p.d0+.2,p.d1-.06]:[p.d0+.06,p.d1-.2],w=(p.a1-p.a0-.12)/p.n;
+   for(let k=0;k<p.n;k++)s+=rect(R(c0,p.a0+.06+k*w+.03,c1,p.a0+.06+(k+1)*w-.03),'var(--sofaLite)','rx="5"');
+  });
+  if(t.shape==='o'){const [x,y]=P(t.d,t.a);s+=`<circle cx="${x}" cy="${y}" r="${t.r*S}" fill="var(--rose)"/>`+`<text x="${x}" y="${y}" class="t-num" text-anchor="middle" dominant-baseline="central">${t.no}</text>`}
+  else{const r=R(t.d0,t.a0,t.d1,t.a1);s+=rect(r,'var(--rose)',t.walk?'stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 2"':'')+`<text x="${r.x+r.w/2}" y="${r.y+r.h/2}" class="t-num" text-anchor="middle" dominant-baseline="central">${t.no}</text>`}
+  (byZone[t.zone]=byZone[t.zone]||[]).push(`<g class="tbl" data-t="${t.no}" tabindex="0" role="button" aria-label="${nm(t)}, ${t.seats} seats">${s}</g>`);
+ });
+ // labels
+ const lab={
+  lounge:txt(1.9,3.4,'Lounge','t-lbl')+txt(0.55,3.9,'Door','t-sm'),
+  planter:txt(7.0,0.22,'Flower planter · “Ooh La La” neon','t-sm',true),
+  counter:txt(2.2,4.7,'Cakes · coffee','t-sm t-on',true)+txt(5.6,5.78,'Arched back-bar shelves','t-sm',true)+txt(8.4,4.7,'Till','t-sm t-on',true)+txt(10.4,5.78,'Juicer · soft-serve','t-sm',true)+txt(6.3,3.4,'Counter','t-lbl',true)+txt(11.95,4.72,'Fridge','t-sm',true)+txt(12.7,4.1,'High chairs','t-sm','a'),
+  banq:txt(13.22,1.6,'Low divider, plants','t-sm','a')+txt(18.45,0.3,'Banquette','t-sm',true)+txt(18.0,2.75,'Back dining room','t-lbl',true),
+  mural:txt(17.7,5.45,'Mural','t-sm',true)+rect(R(13.65,5.9,14.5,6.12),'var(--floor)','stroke="var(--wall)"')+txt(14.07,6.45,'Toilets','t-sm',true),
+  rear:txt(25.5,1.75,'Lit pictures','t-sm','a')
+ };
+ // staff door, and rear doors to the kitchen
+ const sd=R(10.6,5.9,11.4,6.12),rd=R(24.9,3.55,25.1,4.75);
+ lab.counter+=rect(sd,'var(--floor)','stroke="var(--wall)"')+txt(11.0,6.45,'Staff door','t-sm',true);
+ lab.rear+=rect(rd,'var(--floor)','stroke="var(--wall)"')+txt(25.5,4.15,'Kitchen','t-sm','a');
+ Z.forEach(z=>{o+=g(z.id,(byZone[z.id]||[]).join('')+(lab[z.id]||''))});
+ // zone badges
+ const badge={lounge:[3.05,3.1],planter:[12.62,1.45],counter:[9.6,3.9],banq:[18.46,2.05],rear:[24.0,3.8],mural:[23.45,4.4]};
+ Z.forEach(z=>{const [x,y]=P(...badge[z.id]);o+=`<g class="dim${focus===z.id?' on':''}" data-zone="${z.id}"><circle cx="${x}" cy="${y}" r="11" fill="var(--ink)"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" style="fill:var(--bg);font-size:12px;font-weight:700">${z.n}</text></g>`});
+ svg.innerHTML=o;
+ svg.classList.toggle('faded',!!focus);
+ rot.textContent=mode==='h'?'Turn plan upright':'Turn plan sideways';
+ rot.setAttribute('aria-pressed',String(mode==='v'));
+}
+
+function showTable(no){
+ const t=T.find(x=>String(x.no)===no);if(!t)return;
+ const z=Z.find(x=>x.id===t.zone);
+ info.textContent=`${nm(t)}: ${t.kind}, ${t.seats} seats${t.walk?', kept for walk-ins':''}. ${t.where}.`;
+}
+svg.addEventListener('click',e=>{const el=e.target.closest('[data-t]');if(el)showTable(el.dataset.t)});
+svg.addEventListener('keydown',e=>{const el=e.target.closest('[data-t]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showTable(el.dataset.t)}});
+
+document.getElementById('tlist').innerHTML=T.map(t=>`<div><span class="n">${t.no}</span><span>${t.seats} seats${t.walk?' · walk-in':''}<small>${Z.find(z=>z.id===t.zone).name.replace(/,? ?\d.*$/,'')}</small></span></div>`).join('');
+const zones=document.getElementById('zones');
+zones.innerHTML=Z.map(z=>`<button type="button" class="zone" data-z="${z.id}" aria-pressed="false"><b><span class="n">${z.n}</span>${z.name}</b><p>${z.seats?`<span class="seats">${z.seats}.</span> `:''}${z.d}</p><p class="small">Photos: ${z.src}</p></button>`).join('');
+zones.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;focus=focus===b.dataset.z?null:b.dataset.z;
+ zones.querySelectorAll('[data-z]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.z===focus)));draw();
+ const z=Z.find(x=>x.id===focus);info.textContent=z?`${z.n}. ${z.name}${z.seats?': '+z.seats:''}.`:'Showing every zone.';
+ document.getElementById('plan').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})});
+document.getElementById('clr').addEventListener('click',()=>{focus=null;zones.querySelectorAll('[data-z]').forEach(x=>x.setAttribute('aria-pressed','false'));draw();info.textContent='Showing every zone.'});
+rot.addEventListener('click',()=>{mode=mode==='h'?'v':'h';draw()});
+draw();
+}
+</script>
+</body>
+</html>

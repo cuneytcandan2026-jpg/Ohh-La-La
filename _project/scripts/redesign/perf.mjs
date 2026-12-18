@@ -1,0 +1,21 @@
+import { createRequire } from 'module';
+const require = createRequire('C:/Users/cuney/OneDrive/Desktop/Claude/2. CLIENT/Ohh La la/package.json');
+const puppeteer = require('puppeteer-core');
+const url = process.argv[2];
+const b = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
+const p = await b.newPage();
+await p.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+const c = await p.target().createCDPSession();
+await c.send('Network.enable'); await c.send('Network.setCacheDisabled', { cacheDisabled: true });
+await c.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1.6e6 / 8, uploadThroughput: 750e3 / 8 });
+await c.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+const bytes = {}; c.on('Network.loadingFinished', e => { bytes[e.requestId] = e.encodedDataLength; });
+const types = {}; c.on('Network.responseReceived', e => { types[e.requestId] = e.type + ' ' + e.response.url.split('?')[0].slice(-50); });
+await p.evaluateOnNewDocument(() => { window.__lcp = 0; window.__cls = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) window.__lcp = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true }); new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); });
+await p.goto(url, { waitUntil: 'networkidle2', timeout: 90000 });
+await new Promise(r => setTimeout(r, 3000));
+const r = await p.evaluate(() => ({ lcp: Math.round(window.__lcp), cls: +window.__cls.toFixed(3), fcp: Math.round(performance.getEntriesByName('first-contentful-paint')[0]?.startTime || 0) }));
+const agg = {}; let total = 0;
+for (const [id, n] of Object.entries(bytes)) { const t = (types[id] || 'Other').split(' ')[0]; agg[t] = (agg[t] || 0) + n; total += n; }
+console.log(url, JSON.stringify(r), 'KB:', Object.fromEntries(Object.entries(agg).map(([k, v]) => [k, Math.round(v / 1024)])), 'total', Math.round(total / 1024));
+await b.close();

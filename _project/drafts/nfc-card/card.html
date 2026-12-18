@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ooh La La NFC Coffee Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  /* Print artwork for a CR80 NFC card (85.6 x 54 mm) with 2 mm bleed on every
+     side, so each face is 89.6 x 58 mm. Keep text inside the safe zone, 3 mm
+     in from the trim (5 mm from the artwork edge). Add ?guides to see them. */
+  :root {
+    --charcoal: #1C1B19;
+    --cream: #FAF6F1;
+    --rose: #C8476A;
+    --rose-dark: #A8375A;
+    --gold: #C9A96E;
+    --bleed: 2mm;
+    --safe: 5mm;
+  }
+  @page { size: 89.6mm 58mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #8a8580; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .face {
+    position: relative;
+    width: 89.6mm;
+    height: 58mm;
+    overflow: hidden;
+    break-after: page;
+    font-family: "DM Sans", system-ui, sans-serif;
+  }
+  .face + .face { margin-top: 0; }
+  .layer { position: absolute; inset: 0; }
+  .grain { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .content { position: absolute; inset: var(--safe); }
+
+  /* FRONT */
+  .front { background: var(--charcoal); color: var(--cream); }
+  .front .glow {
+    background:
+      radial-gradient(ellipse 80% 95% at 0% 0%, rgba(200,71,106,0.30) 0%, transparent 62%),
+      radial-gradient(ellipse 70% 75% at 100% 100%, rgba(201,169,110,0.18) 0%, transparent 60%);
+  }
+  .front .content { display: flex; flex-direction: column; justify-content: space-between; }
+  .top { display: flex; align-items: flex-start; justify-content: space-between; }
+  .logo { height: 6.6mm; width: auto; display: block; }
+  .kicker {
+    font-size: 5.6pt; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--gold); padding-top: 1.1mm;
+  }
+  .beans { display: flex; align-items: center; gap: 1.55mm; }
+  .beans svg { width: 4.3mm; height: 5.73mm; display: block; }
+  .beans .free {
+    margin-left: 0.6mm; height: 6.6mm; padding: 0 2.2mm; border-radius: 3.3mm;
+    display: flex; align-items: center; border: 0.25mm solid rgba(201,169,110,0.75);
+    font-size: 5.6pt; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #E9D3A6;
+  }
+  .bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 3mm; }
+  .tap-title {
+    font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600;
+    font-size: 15pt; line-height: 1; letter-spacing: -0.01em;
+  }
+  .tap-sub { margin-top: 1.4mm; font-size: 6pt; line-height: 1.4; color: rgba(250,246,241,0.72); letter-spacing: 0.02em; }
+  .nfc {
+    width: 11mm; height: 11mm; border-radius: 50%; flex: none;
+    display: grid; place-items: center;
+    border: 0.3mm solid rgba(232,136,176,0.55);
+    background: radial-gradient(circle, rgba(200,71,106,0.28) 0%, rgba(200,71,106,0.06) 70%);
+  }
+  .nfc svg { width: 6mm; height: 6mm; }
+
+  /* BACK */
+  .back { background: var(--cream); color: var(--charcoal); }
+  .back .glow {
+    background:
+      radial-gradient(ellipse 70% 85% at 100% 0%, rgba(200,71,106,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 70% at 0% 100%, rgba(201,169,110,0.14) 0%, transparent 60%);
+  }
+  .back .content { display: flex; align-items: center; gap: 4.5mm; }
+  .qr-tile {
+    flex: none; width: 25mm; height: 25mm; border-radius: 2.6mm; background: #fff; padding: 2mm;
+    box-shadow: 0 0 0 0.2mm rgba(28,27,25,0.08);
+  }
+  .qr-tile img { width: 100%; height: 100%; display: block; }
+  .copy { min-width: 0; flex: 1; }
+  .eyebrow { font-size: 5.6pt; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--rose-dark); }
+  .back-title {
+    margin-top: 1.2mm; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600;
+    font-size: 13.5pt; line-height: 1.02; letter-spacing: -0.01em;
+  }
+  .steps { list-style: none; margin-top: 2.2mm; display: grid; gap: 0.9mm; }
+  .steps li { display: flex; gap: 1.6mm; font-size: 5.8pt; line-height: 1.35; color: rgba(28,27,25,0.78); }
+  .steps b { flex: none; width: 3mm; height: 3mm; border-radius: 50%; background: var(--rose); color: #fff;
+    font-size: 4.6pt; font-weight: 600; display: grid; place-items: center; line-height: 1; margin-top: 0.05mm; }
+  .url { margin-top: 2.2mm; font-size: 5.6pt; font-weight: 500; letter-spacing: 0.06em; color: rgba(28,27,25,0.6); }
+
+  /* Trim, safe-zone guides (only with ?guides). */
+  .guides .face::before, .guides .face::after { content: ""; position: absolute; pointer-events: none; z-index: 9; }
+  .guides .face::before { inset: var(--bleed); border: 0.15mm dashed #00b3ff; border-radius: 3.18mm; }
+  .guides .face::after { inset: var(--safe); border: 0.15mm dotted #ff2bd0; }
+</style>
+</head>
+<body>
+<script>if (location.search.includes('guides')) document.body.classList.add('guides');</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="foil" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#F1DCAE" />
+      <stop offset="0.45" stop-color="#C9A96E" />
+      <stop offset="1" stop-color="#8E6C36" />
+    </linearGradient>
+    <symbol id="bean" viewBox="0 0 24 32">
+      <g transform="rotate(-24 12 16)">
+        <ellipse cx="12" cy="16" rx="8.6" ry="12.6" fill="url(#foil)" stroke="rgba(255,240,210,0.55)" stroke-width="0.6" />
+        <path d="M12 4.2c-3.6 4.2 3.6 8.4 0 11.8s3.6 7.6 0 11.8" fill="none" stroke="#6B4F24" stroke-opacity="0.85" stroke-width="1.5" stroke-linecap="round" />
+      </g>
+    </symbol>
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+  </defs>
+</svg>
+
+<!-- FRONT -->
+<section class="face front" id="front" aria-label="Card front">
+  <div class="layer glow"></div>
+  <svg class="grain" style="opacity:0.06" aria-hidden="true"><rect width="100%" height="100%" filter="url(#noise)" /></svg>
+  <div class="content">
+    <div class="top">
+      <img class="logo" src="logo.webp" alt="Ooh La La" />
+      <p class="kicker">Coffee card</p>
+    </div>
+    <div class="beans" aria-label="Buy 8 coffees, the 9th is free">
+      <svg><use href="#bean" /></svg><svg><use href="#bean" /></svg><svg><use href="#bean" /></svg><svg><use href="#bean" /></svg>
+      <svg><use href="#bean" /></svg><svg><use href="#bean" /></svg><svg><use href="#bean" /></svg><svg><use href="#bean" /></svg>
+      <span class="free">9th free</span>
+    </div>
+    <div class="bottom">
+      <div>
+        <p class="tap-title">Tap your phone here</p>
+        <p class="tap-sub">One bean for every coffee. Collect 8 and your next one is on us.</p>
+      </div>
+      <div class="nfc" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F4A9C8" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="6" cy="12" r="1.4" fill="#F4A9C8" stroke="none" />
+          <path d="M10 8.2a5.4 5.4 0 0 1 0 7.6" />
+          <path d="M13.4 5.2a9.6 9.6 0 0 1 0 13.6" />
+          <path d="M16.8 2.4a13.6 13.6 0 0 1 0 19.2" />
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BACK -->
+<section class="face back" id="back" aria-label="Card back">
+  <div class="layer glow"></div>
+  <svg class="grain" style="opacity:0.04" aria-hidden="true"><rect width="100%" height="100%" filter="url(#noise)" /></svg>
+  <div class="content">
+    <div class="qr-tile"><img src="qr.svg" alt="QR code linking to oohlalabrasserie.com/loyalty" /></div>
+    <div class="copy">
+      <p class="eyebrow">Can’t tap?</p>
+      <p class="back-title">Scan for your coffee card</p>
+      <ol class="steps">
+        <li><b>1</b><span>Tap or scan to open your card</span></li>
+        <li><b>2</b><span>Collect a bean with every coffee</span></li>
+        <li><b>3</b><span>Your 9th coffee is on us</span></li>
+      </ol>
+      <p class="url">oohlalabrasserie.com/loyalty</p>
+    </div>
+  </div>
+</section>
+</body>
+</html>

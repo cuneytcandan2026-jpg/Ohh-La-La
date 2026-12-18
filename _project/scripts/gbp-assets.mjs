@@ -1,0 +1,20 @@
+import puppeteer from 'puppeteer-core';
+import { pathToFileURL } from 'url';
+import fs from 'fs';
+import path from 'path';
+const root = process.cwd();
+const dir = path.join(root, '_project/drafts/gbp');
+const logo = pathToFileURL(path.join(root, '_project/source-media/brand-originals/Ohh La la logo.webp')).href;
+const shop = pathToFileURL(path.join(root, 'SHOPFRONT.webp')).href;
+fs.writeFileSync(path.join(dir, 'logo.html'), `<body style="margin:0;width:1000px;height:1000px;background:radial-gradient(circle at 50% 40%,#2b5a47 0%,#1d4636 55%,#143428 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px">
+<img src="${logo}" style="width:760px"><div style="font:500 44px Georgia,serif;letter-spacing:.55em;color:#f3d9e4;padding-left:.55em">BRASSERIE</div></body>`);
+fs.writeFileSync(path.join(dir, 'cover.html'), `<body style="margin:0;width:1360px;height:765px;overflow:hidden"><img src="${shop}" style="width:1770px;margin-left:-230px;margin-top:-125px;display:block"></body>`);
+const b = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', args: ['--allow-file-access-from-files'] });
+const p = await b.newPage();
+await p.setViewport({ width: 1000, height: 1000 });
+await p.goto(pathToFileURL(path.join(dir, 'logo.html')).href, { waitUntil: 'networkidle0' });
+await p.screenshot({ path: path.join(dir, 'logo-1000.png') });
+await p.setViewport({ width: 1360, height: 765 });
+await p.goto(pathToFileURL(path.join(dir, 'cover.html')).href, { waitUntil: 'networkidle0' });
+await p.screenshot({ path: path.join(dir, 'cover-1360x765.jpg'), type: 'jpeg', quality: 92 });
+await b.close();

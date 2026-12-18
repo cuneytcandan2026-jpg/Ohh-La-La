@@ -7,3 +7,6 @@ ohh-la-la-temp/
 
 # Claude Code personal settings
 .claude/settings.local.json
+
+# Redesign test baseline (pre-redesign build, used by _project/scripts/redesign/phdiff.mjs)
+_project/redesign-baseline/
