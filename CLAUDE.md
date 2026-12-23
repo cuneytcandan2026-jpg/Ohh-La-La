@@ -9,8 +9,9 @@
 - `serve.mjs` and `screenshot.mjs` stay at the root.
 
 ## GitHub & Deployment
-- **NEVER push to GitHub unless the user explicitly asks.** Commit changes locally but do not push.
-- When the user says to push, run `git push origin main` from the repo root (`c:\Users\cuney\OneDrive\Desktop\Claude\Ohh La la`).
+- **Never commit or push to `main`.** It is the live site: Hostinger deploys every push to `main`, and GitHub only accepts merged pull requests there.
+- Work in the HQ clone (`C:\dev\laara-hq\clients\ooh-la-la`) on a `laara/<short-task-name>` branch, and open a pull request as HQ's site-change skill describes (HQ `CLAUDE.md`, rule 1).
+- Only LAARA's Head of Ops merges, and only after QA has passed the change and Cuneyt has said to put it live.
 - **IndexNow (Bing and others, not Google):** `.github/workflows/indexnow.yml` runs `_project/scripts/indexnow.mjs` on every push to main that changes a root `.html` file or `sitemap.xml`, and submits the changed sitemap pages once Hostinger serves them. The key file `1aa01c6461bec5f766bc45f6ea8a466e.txt` must stay at the root (its source copy is in `ohh-la-la-temp/public/`). Manual full submit: Actions tab → IndexNow → Run workflow. `INDEXNOW_DRY_RUN=1` only prints the list.
 
 ## Dev Server
